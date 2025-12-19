@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Поиск клиентов и задач</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-search"></i> Поиск клиентов и задач</h1>
+            <p class="subtitle">Демонстрационный дашборд для работы с мок-API</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Введите имя клиента (например: Иванов)..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn">
+                    <i class="fas fa-search"></i> Найти
+                </button>
+            </div>
+            <div class="search-hint">
+                <i class="fas fa-info-circle"></i>
+                Начните вводить имя клиента для поиска
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Загрузка данных...</p>
+        </div>
+
+        <div class="results-section">
+            <div class="clients-section" id="clientsSection">
+                <h2><i class="fas fa-users"></i> Найденные клиенты</h2>
+                <div class="clients-list" id="clientsList">
+                    <div class="empty-state">
+                        <i class="fas fa-user-friends"></i>
+                        <p>Здесь будут отображаться найденные клиенты</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tasks-section" id="tasksSection" style="display: none;">
+                <h2><i class="fas fa-tasks"></i> Задачи клиента: <span id="clientName"></span></h2>
+                <div class="tasks-list" id="tasksList"></div>
+            </div>
+        </div>
+
+        <div class="modal" id="commentsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-comments"></i> Комментарии к задаче</h3>
+                    <button class="close-modal" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <div class="loading" id="modalLoading">
+                        <div class="spinner"></div>
+                        <p>Загрузка комментариев...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Mock Server API версия 1.0.0</p>
+            <p>Микросервис для демонстрации поиска клиентов и задач</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
